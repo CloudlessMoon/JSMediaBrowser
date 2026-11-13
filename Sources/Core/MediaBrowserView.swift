@@ -100,12 +100,15 @@ open class MediaBrowserView: UIView {
     
     open override func layoutSubviews() {
         super.layoutSubviews()
-        self.dimmingView.frame = self.bounds
+        let previousSize = self.collectionView.bounds.size
+        self.collectionView.frame = self.bounds
         
-        if self.collectionView.bounds.size != self.bounds.size {
-            self.collectionView.frame = self.bounds
+        let isSizeChanged = previousSize != self.collectionView.frame.size
+        if isSizeChanged {
             self.scrollToPage(at: self.currentPage, animated: false)
         }
+        
+        self.dimmingView.frame = self.bounds
     }
     
 }
