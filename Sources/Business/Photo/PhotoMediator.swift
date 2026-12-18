@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import JSMediaBrowserMediaZoomView
 
 public typealias PhotoMediatorProgress = (_ receivedSize: Int, _ expectedSize: Int) -> Void
 public typealias PhotoMediatorCompletion<Target: ZoomAsset> = (Result<Target?, PhotoMediatorError>) -> Void

@@ -10,6 +10,8 @@ import QMUIKit
 import SDWebImage
 import SnapKit
 import JSMediaBrowser
+import JSMediaBrowserBusinessForSDWebImage
+import JSMediaBrowserBusinessForSDWebImagePhotos
 import Then
 
 class HomeViewController: UIViewController {

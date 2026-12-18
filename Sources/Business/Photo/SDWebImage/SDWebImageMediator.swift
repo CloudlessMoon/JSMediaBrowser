@@ -6,6 +6,8 @@
 //
 
 import SDWebImage
+import JSMediaBrowserBusiness
+import JSMediaBrowserMediaZoomView
 
 public struct SDWebImageMediator: PhotoMediator {
     

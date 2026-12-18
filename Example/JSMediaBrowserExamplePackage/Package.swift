@@ -13,19 +13,21 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../.."),
-        .package(url: "https://github.com/CloudlessMoon/JSCoreKit", .upToNextMinor(from: "3.0.0")),
-        .package(url: "https://github.com/SDWebImage/SDWebImage", .upToNextMinor(from: "5.21.7")),
-        .package(url: "https://github.com/SnapKit/SnapKit", .upToNextMinor(from: "5.7.1")),
-        .package(url: "https://github.com/devxoul/Then", .upToNextMinor(from: "3.0.0")),
-        .package(url: "https://qdtfs.ruanmei.com/tfs/ruanmei-git/CocoapodsSpecs/_git/RM_QMUIKit", .upToNextMinor(from: "5.0.10003")),
+        .package(url: "https://github.com/CloudlessMoon/JSCoreKit", .upToNextMajor(from: "3.0.0")),
+        .package(url: "https://github.com/SDWebImage/SDWebImage", .upToNextMajor(from: "5.0.0")),
+        .package(url: "https://github.com/SnapKit/SnapKit", .upToNextMajor(from: "5.0.0")),
+        .package(url: "https://github.com/devxoul/Then", .upToNextMajor(from: "3.0.0")),
+        .package(url: "https://qdtfs.ruanmei.com/tfs/ruanmei-git/CocoapodsSpecs/_git/RM_QMUIKit", .upToNextMajor(from: "5.0.0")),
         .package(url: "https://github.com/SimplyDanny/SwiftLintPlugins", .upToNextMinor(from: "0.65.1")),
-        .package(url: "https://github.com/LookInsideApp/LookInside-Release.git", .upToNextMinor(from: "1.2.0"))
+        .package(url: "https://github.com/LookInsideApp/LookInside-Release.git", .upToNextMajor(from: "1.0.0"))
     ],
     targets: [
         .target(
             name: "Default",
             dependencies: [
                 .product(name: "JSMediaBrowser", package: "JSMediaBrowser"),
+                .product(name: "JSMediaBrowserBusinessForSDWebImage", package: "JSMediaBrowser"),
+                .product(name: "JSMediaBrowserBusinessForSDWebImagePhotos", package: "JSMediaBrowser"),
                 .product(name: "JSCoreKit", package: "JSCoreKit"),
                 .product(name: "SDWebImage", package: "SDWebImage"),
                 .product(name: "SnapKit", package: "SnapKit"),

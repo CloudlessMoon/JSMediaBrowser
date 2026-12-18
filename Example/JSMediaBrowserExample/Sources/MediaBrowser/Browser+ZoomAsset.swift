@@ -8,5 +8,7 @@
 import UIKit
 import SDWebImage
 import JSMediaBrowser
+import JSMediaBrowserBusinessForSDWebImage
+import JSMediaBrowserBusinessForSDWebImagePhotos
 
 extension SDAnimatedImageView: @retroactive ZoomAssetView {}

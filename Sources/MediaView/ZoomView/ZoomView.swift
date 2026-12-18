@@ -7,6 +7,7 @@
 
 import UIKit
 import JSCoreKit
+import JSMediaBrowserMediaView
 
 open class ZoomView<AssetView: ZoomAssetView>: BasisMediaView {
     

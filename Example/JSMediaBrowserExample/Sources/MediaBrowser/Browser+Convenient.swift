@@ -8,6 +8,8 @@
 import UIKit
 import SDWebImage
 import JSMediaBrowser
+import JSMediaBrowserBusinessForSDWebImage
+import JSMediaBrowserBusinessForSDWebImagePhotos
 
 typealias PhotoImageView = PhotoGeneralView<ZoomView<SDAnimatedImageView>, SDAnimatedImageView>
 

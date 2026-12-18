@@ -8,6 +8,8 @@
 import UIKit
 import SDWebImage
 import JSMediaBrowser
+import JSMediaBrowserBusinessForSDWebImage
+import JSMediaBrowserBusinessForSDWebImagePhotos
 import PhotosUI
 
 struct ImageItem: PhotoItem {

@@ -7,6 +7,8 @@
 
 import UIKit
 import JSCoreKit
+import JSMediaBrowserCore
+import JSMediaBrowserMediaZoomView
 
 open class MediaBrowserViewController: UIViewController {
     

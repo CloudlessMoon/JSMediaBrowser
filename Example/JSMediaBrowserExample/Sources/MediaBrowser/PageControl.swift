@@ -8,6 +8,8 @@
 import UIKit
 import JSCoreKit
 import JSMediaBrowser
+import JSMediaBrowserBusinessForSDWebImage
+import JSMediaBrowserBusinessForSDWebImagePhotos
 import SnapKit
 import QMUIKit
 

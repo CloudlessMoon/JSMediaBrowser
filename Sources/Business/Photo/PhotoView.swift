@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import JSMediaBrowserMediaZoomView
 
 public protocol PhotoView: UIView {
     
