@@ -14,6 +14,13 @@ import SDWebImage
 
 class BrowserViewController: MediaBrowserViewController {
     
+    private var isNotchedScreen: Bool {
+        return UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .flatMap { $0.windows }
+            .contains { $0.safeAreaInsets.bottom > 0 }
+    }
+    
     private lazy var shareControl: ShareControl = {
         return ShareControl()
     }()
@@ -50,14 +57,14 @@ class BrowserViewController: MediaBrowserViewController {
         self.view.addSubview(self.shareControl)
         self.shareControl.snp.makeConstraints { (make) in
             make.right.equalTo(self.view.snp.right).offset(-20)
-            make.bottom.equalTo(self.view.safeAreaLayoutGuide.snp.bottom).offset(QMUIHelper.isNotchedScreen ? 0 : -20)
+            make.bottom.equalTo(self.view.safeAreaLayoutGuide.snp.bottom).offset(self.isNotchedScreen ? 0 : -20)
             make.height.equalTo(30)
         }
         self.view.addSubview(self.pageControl)
         self.pageControl.snp.makeConstraints { (make) in
             make.width.equalTo(self.view.snp.width).multipliedBy(0.5)
             make.centerX.equalTo(self.view.snp.centerX)
-            make.bottom.equalTo(self.view.safeAreaLayoutGuide.snp.bottom).offset(QMUIHelper.isNotchedScreen ? 0 : -20)
+            make.bottom.equalTo(self.view.safeAreaLayoutGuide.snp.bottom).offset(self.isNotchedScreen ? 0 : -20)
             make.height.equalTo(30)
         }
         
@@ -79,7 +86,12 @@ class BrowserViewController: MediaBrowserViewController {
                         PHAssetCreationRequest.forAsset().addResource(with: .photo, data: data, options: nil)
                     } completionHandler: { success, error in
                         DispatchQueue.main.async {
-                            QMUITips.show(withText: success ? "保存成功" : error?.localizedDescription)
+                            let message = success ? "保存成功" : (error?.localizedDescription ?? "")
+                            let alert = UIAlertController(title: nil, message: message, preferredStyle: .alert)
+                            self.present(alert, animated: true)
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                                alert.dismiss(animated: true)
+                            }
                         }
                     }
                 }
