@@ -63,6 +63,18 @@ let package = Package(
     ],
     targets: [
         .target(
+            name: "JSMediaBrowser",
+            dependencies: [
+                .target(name: "JSMediaBrowserCore"),
+                .target(name: "JSMediaBrowserMediaView"),
+                .target(name: "JSMediaBrowserMediaZoomView"),
+                .target(name: "JSMediaBrowserBusiness"),
+                .target(name: "JSMediaBrowserBusinessForSDWebImage"),
+                .target(name: "JSMediaBrowserBusinessForSDWebImagePhotos")
+            ],
+            path: "Sources/JSMediaBrowser"
+        ),
+        .target(
             name: "JSMediaBrowserCore",
             dependencies: [
                 .product(name: "JSCoreKit", package: "JSCoreKit"),
@@ -114,18 +126,6 @@ let package = Package(
                 .product(name: "SDWebImagePhotosPlugin", package: "SDWebImagePhotosPlugin"),
             ],
             path: "Sources/Business/Photo/SDWebImagePhotos"
-        ),
-        .target(
-            name: "JSMediaBrowser",
-            dependencies: [
-                .target(name: "JSMediaBrowserCore"),
-                .target(name: "JSMediaBrowserMediaView"),
-                .target(name: "JSMediaBrowserMediaZoomView"),
-                .target(name: "JSMediaBrowserBusiness"),
-                .target(name: "JSMediaBrowserBusinessForSDWebImage"),
-                .target(name: "JSMediaBrowserBusinessForSDWebImagePhotos")
-            ],
-            path: "Sources/JSMediaBrowser"
         ),
     ],
     swiftLanguageModes: [.v5]
