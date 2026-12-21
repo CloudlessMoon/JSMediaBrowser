@@ -13,13 +13,12 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../.."),
-        .package(url: "https://github.com/CloudlessMoon/JSCoreKit", .upToNextMajor(from: "3.0.0")),
-        .package(url: "https://github.com/SDWebImage/SDWebImage", .upToNextMajor(from: "5.0.0")),
-        .package(url: "https://github.com/SnapKit/SnapKit", .upToNextMajor(from: "5.0.0")),
+        .package(url: "https://github.com/CloudlessMoon/JSCoreKit", .upToNextMajor(from: "3.1.0")),
+        .package(url: "https://github.com/SDWebImage/SDWebImage", .upToNextMajor(from: "5.21.7")),
+        .package(url: "https://github.com/SnapKit/SnapKit", .upToNextMajor(from: "6.0.0")),
         .package(url: "https://github.com/devxoul/Then", .upToNextMajor(from: "3.0.0")),
-        .package(url: "https://qdtfs.ruanmei.com/tfs/ruanmei-git/CocoapodsSpecs/_git/RM_QMUIKit", .upToNextMajor(from: "5.0.0")),
         .package(url: "https://github.com/SimplyDanny/SwiftLintPlugins", .upToNextMinor(from: "0.65.1")),
-        .package(url: "https://github.com/LookInsideApp/LookInside-Release.git", .upToNextMajor(from: "1.0.0"))
+        .package(url: "https://github.com/LookInsideApp/LookInside-Release.git", .upToNextMajor(from: "1.2.0"))
     ],
     targets: [
         .target(
@@ -31,8 +30,7 @@ let package = Package(
                 .product(name: "JSCoreKit", package: "JSCoreKit"),
                 .product(name: "SDWebImage", package: "SDWebImage"),
                 .product(name: "SnapKit", package: "SnapKit"),
-                .product(name: "Then", package: "Then"),
-                .product(name: "QMUIKit", package: "RM_QMUIKit")
+                .product(name: "Then", package: "Then")
             ]
         ),
         .target(

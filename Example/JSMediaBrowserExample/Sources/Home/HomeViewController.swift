@@ -6,7 +6,7 @@
 //
 
 import UIKit
-import QMUIKit
+import JSCoreKit
 import SDWebImage
 import SnapKit
 import JSMediaBrowser
@@ -99,11 +99,13 @@ class HomeViewController: UIViewController {
     
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        let margin = QMUIHelper.isMac ? 60.0 : 24.0
-        self.collectionView.qmui_initialContentInset = UIEdgeInsets(top: self.view.safeAreaInsets.top + 5,
-                                                                    left: margin + self.view.safeAreaInsets.left,
-                                                                    bottom: self.view.safeAreaInsets.bottom,
-                                                                    right: margin + self.view.safeAreaInsets.right)
+        let margin = JSCoreHelper.isMac ? 60.0 : 24.0
+        let contentInset = UIEdgeInsets(top: self.view.safeAreaInsets.top + 5,
+                                        left: margin + self.view.safeAreaInsets.left,
+                                        bottom: self.view.safeAreaInsets.bottom,
+                                        right: margin + self.view.safeAreaInsets.right)
+        self.collectionView.contentInset = contentInset
+        self.collectionView.scrollIndicatorInsets = contentInset
         self.collectionView.collectionViewLayout.invalidateLayout()
         self.collectionView.frame = self.view.bounds
     }
@@ -159,9 +161,9 @@ extension HomeViewController: UICollectionViewDelegateFlowLayout {
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
         let interitemSpacing = self.collectionView(collectionView, layout: collectionViewLayout, minimumInteritemSpacingForSectionAt: indexPath.section)
-        let columnsCount = QMUIHelper.isMac ? 6.0 : 3.0
-        let size = (collectionView.qmui_width - UIEdgeInsetsGetHorizontalValue(collectionView.adjustedContentInset) - (columnsCount - 1) * interitemSpacing) / columnsCount
-        return CGSizeFloor(CGSize(width: size, height: size))
+        let columnsCount: CGFloat = JSCoreHelper.isMac ? 6.0 : 3.0
+        let size = (collectionView.bounds.width - CGFloat(collectionView.adjustedContentInset.jsc.horizontal) - (columnsCount - 1) * interitemSpacing) / columnsCount
+        return CGSize(width: size, height: size).jsc.floorPixelValue()
     }
     
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
@@ -176,10 +178,10 @@ extension HomeViewController: UICollectionViewDelegateFlowLayout {
         })
         // normal
         // browserVC.show(from: self, animated: true)
-        browserVC.show(from: self, navigationController: QMUINavigationController(rootViewController: browserVC), animated: true)
+        browserVC.show(from: self, navigationController: UINavigationController(rootViewController: browserVC), animated: true)
         
         // present
-        // self.present(QMUINavigationController(rootViewController: browserVC), animated: true, completion: nil)
+        // self.present(UINavigationController(rootViewController: browserVC), animated: true, completion: nil)
         
         // navigation
         // self.navigationController?.pushViewController(browserVC, animated: true)

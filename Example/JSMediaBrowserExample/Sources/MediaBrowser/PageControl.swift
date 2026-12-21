@@ -11,7 +11,6 @@ import JSMediaBrowser
 import JSMediaBrowserBusinessForSDWebImage
 import JSMediaBrowserBusinessForSDWebImagePhotos
 import SnapKit
-import QMUIKit
 
 class PageControl: UIPageControl {
     

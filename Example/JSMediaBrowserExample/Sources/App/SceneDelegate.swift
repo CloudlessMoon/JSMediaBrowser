@@ -6,7 +6,6 @@
 //
 
 import UIKit
-import QMUIKit
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
@@ -17,7 +16,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             return
         }
         self.window = UIWindow(windowScene: windowScene)
-        self.window?.rootViewController = QMUINavigationController(rootViewController: HomeViewController())
+        self.window?.rootViewController = UINavigationController(rootViewController: HomeViewController())
         self.window?.makeKeyAndVisible()
     }
 

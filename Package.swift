@@ -57,9 +57,9 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/CloudlessMoon/JSCoreKit", .upToNextMajor(from: "3.0.0")),
-        .package(url: "https://github.com/SDWebImage/SDWebImage", .upToNextMajor(from: "5.0.0")),
-        .package(url: "https://github.com/SDWebImage/SDWebImagePhotosPlugin", .upToNextMajor(from: "1.0.0")),
+        .package(url: "https://github.com/CloudlessMoon/JSCoreKit", .upToNextMajor(from: "3.1.0")),
+        .package(url: "https://github.com/SDWebImage/SDWebImage", .upToNextMajor(from: "5.21.7")),
+        .package(url: "https://github.com/SDWebImage/SDWebImagePhotosPlugin", .upToNextMajor(from: "1.2.1")),
     ],
     targets: [
         .target(
