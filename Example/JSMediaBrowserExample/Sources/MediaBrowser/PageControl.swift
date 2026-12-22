@@ -11,6 +11,9 @@ import JSMediaBrowser
 import JSMediaBrowserBusinessForSDWebImage
 import JSMediaBrowserBusinessForSDWebImagePhotos
 import SnapKit
+import JSMediaBrowserMediaView
+import JSMediaBrowserMediaZoomView
+import JSMediaBrowserBusiness
 
 class PageControl: UIPageControl {
     

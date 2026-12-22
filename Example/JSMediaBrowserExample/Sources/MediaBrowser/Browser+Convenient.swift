@@ -10,6 +10,9 @@ import SDWebImage
 import JSMediaBrowser
 import JSMediaBrowserBusinessForSDWebImage
 import JSMediaBrowserBusinessForSDWebImagePhotos
+import JSMediaBrowserMediaView
+import JSMediaBrowserMediaZoomView
+import JSMediaBrowserBusiness
 
 typealias PhotoImageView = PhotoGeneralView<ZoomView<SDAnimatedImageView>, SDAnimatedImageView>
 

@@ -12,6 +12,9 @@ import JSMediaBrowserBusinessForSDWebImage
 import JSMediaBrowserBusinessForSDWebImagePhotos
 import SnapKit
 import SDWebImage
+import JSMediaBrowserMediaView
+import JSMediaBrowserMediaZoomView
+import JSMediaBrowserBusiness
 
 class BrowserViewController: MediaBrowserViewController {
     

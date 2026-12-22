@@ -10,5 +10,8 @@ import SDWebImage
 import JSMediaBrowser
 import JSMediaBrowserBusinessForSDWebImage
 import JSMediaBrowserBusinessForSDWebImagePhotos
+import JSMediaBrowserMediaView
+import JSMediaBrowserMediaZoomView
+import JSMediaBrowserBusiness
 
 extension SDAnimatedImageView: @retroactive ZoomAssetView {}

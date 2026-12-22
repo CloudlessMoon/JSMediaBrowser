@@ -11,6 +11,9 @@ import JSMediaBrowser
 import JSMediaBrowserBusinessForSDWebImage
 import JSMediaBrowserBusinessForSDWebImagePhotos
 import PhotosUI
+import JSMediaBrowserMediaView
+import JSMediaBrowserMediaZoomView
+import JSMediaBrowserBusiness
 
 struct ImageItem: PhotoItem {
     

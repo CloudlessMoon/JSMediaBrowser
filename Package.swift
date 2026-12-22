@@ -23,37 +23,19 @@ let package = Package(
         ),
         .library(
             name: "JSMediaBrowserMediaZoomView",
-            targets: ["JSMediaBrowserMediaView", "JSMediaBrowserMediaZoomView"]
+            targets: ["JSMediaBrowserMediaZoomView"]
         ),
         .library(
             name: "JSMediaBrowserBusiness",
-            targets: [
-                "JSMediaBrowserCore",
-                "JSMediaBrowserMediaView",
-                "JSMediaBrowserMediaZoomView",
-                "JSMediaBrowserBusiness"
-            ]
+            targets: ["JSMediaBrowserBusiness"]
         ),
         .library(
             name: "JSMediaBrowserBusinessForSDWebImage",
-            targets: [
-                "JSMediaBrowserCore",
-                "JSMediaBrowserMediaView",
-                "JSMediaBrowserMediaZoomView",
-                "JSMediaBrowserBusiness",
-                "JSMediaBrowserBusinessForSDWebImage"
-            ]
+            targets: ["JSMediaBrowserBusinessForSDWebImage"]
         ),
         .library(
             name: "JSMediaBrowserBusinessForSDWebImagePhotos",
-            targets: [
-                "JSMediaBrowserCore",
-                "JSMediaBrowserMediaView",
-                "JSMediaBrowserMediaZoomView",
-                "JSMediaBrowserBusiness",
-                "JSMediaBrowserBusinessForSDWebImage",
-                "JSMediaBrowserBusinessForSDWebImagePhotos"
-            ]
+            targets: ["JSMediaBrowserBusinessForSDWebImagePhotos"]
         ),
     ],
     dependencies: [
@@ -65,14 +47,9 @@ let package = Package(
         .target(
             name: "JSMediaBrowser",
             dependencies: [
-                .target(name: "JSMediaBrowserCore"),
-                .target(name: "JSMediaBrowserMediaView"),
-                .target(name: "JSMediaBrowserMediaZoomView"),
-                .target(name: "JSMediaBrowserBusiness"),
-                .target(name: "JSMediaBrowserBusinessForSDWebImage"),
-                .target(name: "JSMediaBrowserBusinessForSDWebImagePhotos")
+                .target(name: "JSMediaBrowserCore")
             ],
-            path: "Sources/JSMediaBrowser"
+            path: "Sources/Umbrella"
         ),
         .target(
             name: "JSMediaBrowserCore",
@@ -84,6 +61,7 @@ let package = Package(
         .target(
             name: "JSMediaBrowserMediaView",
             dependencies: [
+                .target(name: "JSMediaBrowserCore"),
                 .product(name: "JSCoreKit", package: "JSCoreKit"),
             ],
             path: "Sources/MediaView/Basis"
@@ -91,6 +69,7 @@ let package = Package(
         .target(
             name: "JSMediaBrowserMediaZoomView",
             dependencies: [
+                .target(name: "JSMediaBrowserCore"),
                 .target(name: "JSMediaBrowserMediaView"),
                 .product(name: "JSCoreKit", package: "JSCoreKit"),
             ],
@@ -112,6 +91,7 @@ let package = Package(
         .target(
             name: "JSMediaBrowserBusinessForSDWebImage",
             dependencies: [
+                .target(name: "JSMediaBrowserCore"),
                 .target(name: "JSMediaBrowserBusiness"),
                 .product(name: "SDWebImage", package: "SDWebImage"),
             ],
@@ -120,6 +100,7 @@ let package = Package(
         .target(
             name: "JSMediaBrowserBusinessForSDWebImagePhotos",
             dependencies: [
+                .target(name: "JSMediaBrowserCore"),
                 .target(name: "JSMediaBrowserBusiness"),
                 .target(name: "JSMediaBrowserBusinessForSDWebImage"),
                 .product(name: "SDWebImage", package: "SDWebImage"),
