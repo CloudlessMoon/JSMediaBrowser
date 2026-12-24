@@ -13,7 +13,7 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../.."),
-        .package(url: "https://github.com/CloudlessMoon/JSCoreKit", .upToNextMajor(from: "3.1.0")),
+        .package(url: "https://github.com/CloudlessMoon/JSCoreKit", .upToNextMajor(from: "3.1.00000")),
         .package(url: "https://github.com/SDWebImage/SDWebImage", .upToNextMajor(from: "5.21.7")),
         .package(url: "https://github.com/SnapKit/SnapKit", .upToNextMajor(from: "6.0.0")),
         .package(url: "https://github.com/devxoul/Then", .upToNextMajor(from: "3.0.0")),
